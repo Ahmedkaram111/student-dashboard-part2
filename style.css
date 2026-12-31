@@ -180,7 +180,6 @@ input[type="text"] {
 }
 .primary-button { color: #fff; background: #4058c8; border: 1px solid #4058c8; }
 .secondary-button { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); }
-#theme-toggle { margin-top: 2px; }
 .primary-button:hover { background: #3449ad; }
 .secondary-button:hover { border-color: var(--accent); }
 
