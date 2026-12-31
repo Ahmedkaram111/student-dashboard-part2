@@ -22,6 +22,6 @@ Studyspace is a responsive student dashboard built with plain HTML, CSS, and Jav
 
 The dashboard stores data on the current device and browser. Try `?filter=done` at the end of the local address to open the completed-task view.
 
-## Publishing
+## Live site
 
-This copy is local. A GitHub Pages URL can be added here after the repository is published and Pages is enabled.
+[Open Studyspace on GitHub Pages](https://ahmedkaram111.github.io/student-dashboard-part2/)
