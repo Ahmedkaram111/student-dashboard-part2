@@ -125,14 +125,21 @@ function updateTasks(nextTasks) {
 
 function toggleTask(id) {
   updateTasks(tasks.map((task) => task.id === id ? { ...task, done: !task.done } : task));
+  const checkbox = taskList.querySelector(`[data-task-id="${id}"] input`);
+  const activeFilter = document.querySelector(`[data-filter="${filter}"]`);
+  (checkbox ?? activeFilter).focus({ preventScroll: true });
 }
 
 function deleteTask(id) {
+  const index = [...taskList.children].findIndex((item) => item.dataset.taskId === String(id));
   updateTasks(tasks.filter((task) => task.id !== id));
+  const nextItem = taskList.children[Math.min(index, taskList.children.length - 1)];
+  (nextItem?.querySelector(".delete-button") ?? taskInput).focus({ preventScroll: true });
 }
 
 function createTaskItem(task) {
   const item = document.createElement("li");
+  item.dataset.taskId = String(task.id);
   item.className = task.done ? "task-item is-done" : "task-item";
   const label = document.createElement("label");
   label.className = "task-label";
