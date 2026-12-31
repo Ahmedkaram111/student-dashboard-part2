@@ -136,3 +136,50 @@ button:focus-visible, input:focus-visible {
   .dashboard-grid { margin-top: 16px; gap: 16px; }
   .panel { padding: 20px; }
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151a2b;
+  --surface: #20283e;
+  --text: #f0f2ff;
+  --muted: #b8c2da;
+  --line: #35405a;
+  --accent: #a9b7ff;
+  --accent-soft: #303c65;
+  --field: #192136;
+  --shadow: 0 8px 28px rgb(0 0 0 / 15%);
+}
+.preference-group + .preference-group {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.preference-group h3, .preference-group label {
+  display: block;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.preference-group .muted { margin-bottom: 12px; }
+input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--field);
+}
+.preference-group input { margin-top: 8px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.primary-button, .secondary-button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: .9rem;
+}
+.primary-button { color: #fff; background: #4058c8; border: 1px solid #4058c8; }
+.secondary-button { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); }
+#theme-toggle { margin-top: 2px; }
+.primary-button:hover { background: #3449ad; }
+.secondary-button:hover { border-color: var(--accent); }

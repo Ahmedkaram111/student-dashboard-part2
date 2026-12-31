@@ -54,9 +54,22 @@
           <h2 id="preferences-title">Preferences</h2>
           <p class="muted">Make this workspace your own.</p>
         </div>
-        <!-- Preference controls go here. -->
+        <div class="preference-group">
+          <h3>Appearance</h3>
+          <p class="muted">Choose a light or dark workspace.</p>
+          <button class="secondary-button" id="theme-toggle" type="button">Switch to dark</button>
+        </div>
+        <form class="preference-group" id="name-form">
+          <label for="name-input">Your name</label>
+          <input id="name-input" name="displayName" type="text" placeholder="Enter your name" autocomplete="given-name">
+          <div class="button-row">
+            <button class="primary-button" type="submit">Save name</button>
+            <button class="secondary-button" id="forget-name" type="button">Forget me</button>
+          </div>
+        </form>
       </aside>
     </div>
   </main>
+  <script src="script.js"></script>
 </body>
 </html>
