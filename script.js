@@ -81,6 +81,10 @@ const taskList = document.getElementById("task-list");
 const taskEmpty = document.getElementById("task-empty");
 const emptyMessage = document.getElementById("empty-message");
 const taskCount = document.getElementById("task-count");
+const filterButtons = document.querySelectorAll("[data-filter]");
+const FILTERS = ["all", "pending", "done"];
+const requestedFilter = new URLSearchParams(window.location.search).get("filter");
+let filter = FILTERS.includes(requestedFilter) ? requestedFilter : "all";
 
 function loadJSON(key, fallback) {
   try {
@@ -150,11 +154,32 @@ function createTaskItem(task) {
 }
 
 function renderTasks() {
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "pending") return !task.done;
+    if (filter === "done") return task.done;
+    return true;
+  });
   taskList.replaceChildren();
-  for (const task of tasks) taskList.append(createTaskItem(task));
-  taskEmpty.hidden = tasks.length > 0;
-  emptyMessage.textContent = "No tasks yet.";
-  taskCount.textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+  for (const task of visibleTasks) taskList.append(createTaskItem(task));
+  taskEmpty.hidden = visibleTasks.length > 0;
+  emptyMessage.textContent = tasks.length === 0 ? "No tasks yet." : "No tasks in this view.";
+  taskCount.textContent = `${visibleTasks.length} ${visibleTasks.length === 1 ? "task" : "tasks"}`;
+  for (const button of filterButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  }
+}
+
+function setFilter(next) {
+  if (!FILTERS.includes(next)) return;
+  filter = next;
+  const url = new URL(window.location.href);
+  url.searchParams.set("filter", filter);
+  window.history.replaceState(null, "", url);
+  renderTasks();
+}
+
+for (const button of filterButtons) {
+  button.addEventListener("click", () => setFilter(button.dataset.filter));
 }
 
 taskForm.addEventListener("submit", (event) => {
@@ -167,3 +192,28 @@ taskForm.addEventListener("submit", (event) => {
 });
 
 renderTasks();
+
+const clock = document.getElementById("clock");
+const offlineBanner = document.getElementById("offline-banner");
+let clockId = null;
+
+function tick() {
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString();
+  clock.dateTime = now.toISOString();
+}
+
+function startClock() {
+  if (clockId !== null) window.clearInterval(clockId);
+  tick();
+  clockId = window.setInterval(tick, 1000);
+}
+
+function showConnectionStatus() {
+  offlineBanner.hidden = navigator.onLine;
+}
+
+window.addEventListener("online", showConnectionStatus);
+window.addEventListener("offline", showConnectionStatus);
+startClock();
+showConnectionStatus();
