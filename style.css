@@ -221,3 +221,43 @@ input[type="text"] {
 @media (max-width: 420px) {
   .task-input-row { flex-direction: column; }
 }
+
+.clock-wrap { display: grid; justify-items: end; gap: 1px; }
+.clock-wrap .header-label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.clock-wrap time { font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.offline-banner {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #d99a22;
+  border-radius: 11px;
+  background: #fff0c9;
+  color: #604000;
+  font-weight: 650;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+.filter-row button {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.filter-row button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.filter-row + .task-count { margin-top: 14px; }
