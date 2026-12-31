@@ -45,7 +45,22 @@
           <h2 id="tasks-title">Task list</h2>
           <p class="muted">Keep track of what you need to study.</p>
         </div>
-        <!-- Task controls go here. -->
+        <form class="task-form" id="task-form">
+          <label for="task-input">New task</label>
+          <div class="task-input-row">
+            <input id="task-input" name="task" type="text" placeholder="What do you need to study?">
+            <button class="primary-button" type="submit">Add task</button>
+          </div>
+        </form>
+        <p class="task-count" id="task-count" aria-live="polite">0 tasks</p>
+        <div class="empty-state" id="task-empty">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+            <rect x="9" y="7" width="22" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 15h10M15 21h10M15 27h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p id="empty-message">No tasks yet.</p>
+        </div>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
       </section>
 
       <aside class="panel preferences" aria-labelledby="preferences-title">
